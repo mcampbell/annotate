@@ -99,3 +99,46 @@ test('a size change on a selected box shows when you select it again', async () 
   assert.equal(await slider(), '7');
 });
 
+// The color input does not show the selection's color, so a size change must not apply it.
+const select = async () => {
+  await useTool(page, 'select');
+  await clickScene(page, 100, 200);
+};
+const strokes = () => page.evaluate(() => Annot.canvas.getObjects().map((o) => [o.stroke, o.strokeWidth]));
+const drawGreenBox = async () => {
+  await pasteImage(page);
+  await page.fill('#color', '#00ff00');
+  await drawBox(100, 100, 400, 300, 3);
+};
+
+test('a size change keeps the color of the selected box', async () => {
+  await drawGreenBox();
+  await page.fill('#color', '#0000ff');
+  await select();
+  await setSize(7);
+  assert.deepEqual(await strokes(), [['#00ff00', 7]]);
+});
+
+test('a size change keeps a color that was set on the selected box', async () => {
+  await drawGreenBox();
+  await select();
+  await page.fill('#color', '#ff00ff');
+  await deselect();
+  await page.fill('#color', '#0000ff');
+  await select();
+  await setSize(7);
+  assert.deepEqual(await strokes(), [['#ff00ff', 7]]);
+});
+
+test('undo and redo keep the color of a box for a later size change', async () => {
+  await drawGreenBox();
+  await page.fill('#color', '#0000ff');
+  const settle = () => page.waitForFunction(() => !Annot.undoBusy());
+  await page.keyboard.press('ControlOrMeta+z');
+  await settle();
+  await page.keyboard.press('ControlOrMeta+Shift+z');
+  await settle();
+  await select();
+  await setSize(7);
+  assert.deepEqual(await strokes(), [['#00ff00', 7]]);
+});

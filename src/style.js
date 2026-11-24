@@ -8,10 +8,13 @@
   // Live preview on input. Commit on change, so one slider drag is one undo step.
   const applyToSelection = (e) => {
     const { canvas, tools } = Annot;
+    const panel = Annot.style();
     canvas.getActiveObjects().forEach((obj) => {
-      // A color change keeps each object's size: the slider does not show a mixed selection's sizes.
-      const style = e.target === color ? { ...Annot.style(), size: obj.annotSize ?? Annot.style().size } : Annot.style();
+      // Only the changed input changes the object: the panel shows neither its color nor a mixed selection's sizes.
+      // Each input id is its style key.
+      const style = { color: obj.annotColor ?? panel.color, size: obj.annotSize ?? panel.size, [e.target.id]: panel[e.target.id] };
       tools[obj.annotTool]?.applyStyle(obj, style);
+      obj.annotColor = style.color;
       obj.annotSize = style.size;
       obj.setCoords();
     });

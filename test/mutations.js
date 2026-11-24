@@ -23,4 +23,11 @@ module.exports = [
   { file: 'src/tools/crop.js', from: "ctx.fill('evenodd');", to: "ctx.fill();", test: 'test/e2e/s16-crop.test.js' },
   { file: 'src/tools/crop.js', from: '    snap: Annot.snapSquare,\n', to: '', test: 'test/e2e/s16-crop.test.js' },
   { file: 'src/tools/crop.js', from: 'perPixelTargetFind: true, lockRotation', to: 'perPixelTargetFind: false, lockRotation', test: 'test/e2e/s16-crop.test.js' },
+  // Selection edits keep the other property (S12)
+  { file: 'src/app.js', from: ", 'annotColor']", to: ']', test: 'test/e2e/s12-select-size.test.js' },
+  { file: 'src/app.js', from: '    obj.annotColor = Annot.style().color;\n', to: '', test: 'test/e2e/s12-select-size.test.js' },
+  { file: 'src/style.js', from: 'color: obj.annotColor ?? panel.color', to: 'color: panel.color', test: 'test/e2e/s12-select-size.test.js' },
+  { file: 'src/style.js', from: 'size: obj.annotSize ?? panel.size', to: 'size: panel.size', test: 'test/e2e/s12-select-size.test.js' },
+  { file: 'src/style.js', from: '      obj.annotColor = style.color;\n', to: '', test: 'test/e2e/s12-select-size.test.js' },
+  { file: 'src/style.js', from: ', [e.target.id]: panel[e.target.id]', to: '', test: 'test/e2e/s12-select-size.test.js' },
 ];

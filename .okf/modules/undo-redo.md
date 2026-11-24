@@ -20,6 +20,6 @@ Ctrl/Cmd+Z undoes; Ctrl/Cmd+Shift+Z or Ctrl/Cmd+Y redoes. Skipped while the user
 * Restore: enliven first, then swap objects, then move the history pointer. A `busy` flag blocks records and key presses during restore. A failure shows `Undo failed: ...`.
 * `annot:loaded` resets history. Stacks are unbounded (marked shortcut in `src/lib/history.js`).
 
-* Custom properties `annotTool` and `annotSize` serialize with every object, so a restore keeps each object's tool and size ([style panel](/modules/style-panel.md)).
+* Custom properties `annotTool`, `annotSize`, and `annotColor` serialize with every object, so a restore keeps each object's tool, size, and color ([style panel](/modules/style-panel.md)).
 
 [^src]: src/undo.js

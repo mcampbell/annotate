@@ -32,7 +32,7 @@ Every source file is a classic `<script>`: an IIFE that reads and extends `globa
 
 1. An image source calls `Annot.loadImage(blob)`. It sets the image as `canvas.backgroundImage` at scene (0,0), natural size, and zooms the canvas to fit. Scene coordinates equal image pixels.
 2. `loadImage` fires the custom canvas event `annot:loaded`. Export enables Copy; undo resets history.
-3. A press with an active tool calls the tool's `create` and tags the object with `annotTool` and `annotSize`. A click tool adds it at once; a drag tool reshapes it until mouse-up ([tool contract](/architecture/tool-contract.md)).
+3. A press with an active tool calls the tool's `create` and tags the object with `annotTool`, `annotSize`, and `annotColor`. A click tool adds it at once; a drag tool reshapes it until mouse-up ([tool contract](/architecture/tool-contract.md)).
 4. Undo listens to `object:added`, `object:modified`, `object:removed`.
 5. `selectTool` fires the custom canvas event `annot:tool`. The [style panel](/modules/style-panel.md) shows that tool's size; selection events show the selected objects' size.
 

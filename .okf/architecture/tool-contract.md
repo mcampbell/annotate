@@ -32,7 +32,7 @@ Each tool file calls `Annot.registerTool(tool)`. `app.js` adds a toolbar button 
 
 * A press starts only on empty canvas, with the left button or touch, when an image is loaded and a tool other than Select is active. A press on an object selects it.
 * Click tool (no `drag`): the press places the object. Drag tool: the press adds a preview with `excludeFromExport` (so undo ignores it); mouse-up commits it and fires `object:modified`, or removes it if the drag is under 5 screen px ([decision](/decisions/drag-to-draw.md)). The release point sets the final shape. A `touchcancel`, a new press after a lost mouse-up, or an undo or image load mid-drag drops the preview.
-* `annotTool` and `annotSize` serialize for every class because `app.js` sets `fabric.BaseFabricObject.customProperties = ['annotTool', 'annotSize']` ([pitfall](/pitfalls/fabric-7.md)).
+* `annotTool`, `annotSize`, and `annotColor` serialize for every class because `app.js` sets `fabric.BaseFabricObject.customProperties = ['annotTool', 'annotSize', 'annotColor']` ([pitfall](/pitfalls/fabric-7.md)).
 * Box, Arrow, Line, Circle, and Crop set `perPixelTargetFind: true`: they hit only where they draw pixels ([decision](/decisions/outline-hit.md)).
 * A custom class type must not reuse a Fabric type that the app builds on: Step uses `Circle`, so the Circle tool class is `Oval`.
 * A custom class must call `fabric.classRegistry.setClass` and set its defaults in the constructor, not in `create`, so [undo](/modules/undo-redo.md) restores it intact.

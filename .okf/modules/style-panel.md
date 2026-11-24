@@ -25,7 +25,11 @@ The slider is the one store of the current size. Three things set it:
 * **Active tool** (`annot:tool`, fired by `selectTool` in `app.js`; and `selection:cleared`): with nothing selected, the slider shows the tool's own size from an in-memory map. Every tool starts at the slider default (3). The map resets on reload. Select has no size.[^src]
 * **User** (drag or wheel): an `input` with nothing selected stores the size for the active tool. With a selection, it changes only the selected objects.
 
-`annotSize` is a serialized custom property (`fabric.BaseFabricObject.customProperties` in `app.js`), so [undo](/modules/undo-redo.md) keeps it. It records the last size set on the object, because some size maps lose data (Step size sets `scale`, which a resize handle also changes). A color `input` keeps each object's own `annotSize`.
+`annotSize` is a serialized custom property (`fabric.BaseFabricObject.customProperties` in `app.js`), so [undo](/modules/undo-redo.md) keeps it. It records the last size set on the object, because some size maps lose data (Step size sets `scale`, which a resize handle also changes).
+
+# Selection edits
+
+With a selection, an input changes only its own property. `applyToSelection` builds the style of each object from its `annotColor` and `annotSize`, then replaces the key of the input that changed (each input `id` equals its style key).[^src] The panel shows neither the color of the selection nor the sizes of a mixed selection, so the panel value of the other input must not reach the object. `annotColor` is a serialized custom property, as `annotSize` is. `app.js` sets both on create.
 
 # Wheel
 
