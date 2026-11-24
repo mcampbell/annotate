@@ -16,7 +16,7 @@ One file per annotation tool. Each file calls `Annot.registerTool(tool)` at load
 | `crop.js` | `crop` | `x` | drag | `Crop` (extends `fabric.Rect`) | nothing |
 | `blur.js` | `blur`, `pixelate` | `u`, `p` | drag | `Blur` (extends `fabric.Rect`) | strength |
 
-Each tool object has these fields: `id`, `label`, `key`, `create(point, style)`, `applyStyle(obj, style)`, and optional `drag(obj, start, end)`, `snap(start, end)`, and `afterDrop(obj)`. `snap` returns a new end while Shift is down: `Annot.snapSquare` for Box, Circle, and Crop, `Annot.snapAngle` for Line and Arrow. `style` is `{ color, size }`, with `size` from 1 to 10.
+Each tool object has these fields: `id`, `label`, `key`, `create(point, style)`, `applyStyle(obj, style)`, and optional `drag(obj, start, end)`, `snap(start, end)`, and `afterDrop(obj)`. `snap` returns a new end while Shift is down: `Annot.snapSquare` for Box, Circle, and Crop, `Annot.snapAngle` for Line and Arrow. `style` is `{ color, size, line }`, with `size` from 1 to 10 and `line` equal to `'solid'` or `'dashed'`. A tool with no outline ignores `line`.
 
 ## Invariants
 
@@ -29,6 +29,8 @@ Each tool object has these fields: `id`, `label`, `key`, `create(point, style)`,
 - `blur.js` shares one scratch canvas for all pixelate renders. This is safe only while rendering stays synchronous.
 - `Step` hides its resize handles. Its scale comes from `size`, so a handle resize would snap back on the next size change.
 - `applyStyle` must return `obj`.
+- Box, Circle, Line, and Arrow use `Annot.applyStroke` from `src/style.js` for `create` and `applyStyle`. It sets color, stroke width, and the dash. The Arrow head is a fill, so it stays solid.
+- A dashed outline hits only on its dashes (`perPixelTargetFind`). A press in a gap misses the object.
 - `export.js` finds the crop frame by the tool id `'crop'`. Keep the id, or change both files.
 - `Crop` keeps one frame: its `object:modified` listener removes the other frames in the same task, so undo records one step.
 - To add a tool, add one file here and one `<script>` line in `index.html`. Script order sets the toolbar order.

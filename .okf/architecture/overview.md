@@ -21,7 +21,7 @@ Every source file is a classic `<script>`: an IIFE that reads and extends `globa
 |---|---|---|
 | `src/app.js` | Canvas, tool registry, click-to-place and drag-to-draw, Delete key, tool keys, `loadImage`, `isTyping`, `activeTool` (active tool id, `null` for Select) | [tool contract](/architecture/tool-contract.md) |
 | `src/input.js` | Paste, Open button, drag-drop | [image input](/modules/image-input.md) |
-| `src/style.js` | Color and size panel, wheel size, size per tool, slider sync to the selection | [style panel](/modules/style-panel.md) |
+| `src/style.js` | Color, size, and line style panel, `Annot.applyStroke`, wheel size, size per tool, slider sync to the selection | [style panel](/modules/style-panel.md) |
 | `src/export.js` | Copy PNG | [clipboard export](/modules/clipboard-export.md) |
 | `src/undo.js` | Undo and redo | [undo/redo](/modules/undo-redo.md) |
 | `src/tools/*.js` | One file per tool | [tools](/tools/index.md) |

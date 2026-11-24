@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-11-24
+* **Update**: [Style panel](modules/style-panel.md) - line style control (Solid or Dashed) for Box, Circle, Line, and Arrow, and `Annot.applyStroke`. The [tool contract](architecture/tool-contract.md) style gains `line`. Also [Box](tools/box.md), [Circle](tools/circle.md), [Line](tools/line.md), [Arrow](tools/arrow.md), [outline hit](decisions/outline-hit.md), and [Testing](testing.md).
 * **Update**: [Style panel](modules/style-panel.md) - new custom property `annotColor`. A size change keeps the color of each selected object. Also in the [tool contract](architecture/tool-contract.md), [undo](modules/undo-redo.md), [overview](architecture/overview.md), and [Fabric 7 pitfalls](pitfalls/fabric-7.md).
 
 ## 2026-11-19

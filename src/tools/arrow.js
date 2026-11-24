@@ -32,7 +32,7 @@
   }
   fabric.classRegistry.setClass(Arrow);
 
-  const applyStyle = (obj, { color, size }) => obj.set({ stroke: color, strokeWidth: size });
+  const applyStyle = Annot.applyStroke;
   const drag = (obj, foot, tip) => {
     obj.set({ points: [{ x: foot.x, y: foot.y }, { x: tip.x, y: tip.y }] });
     obj.setBoundingBox(true); // recenter the object on the new points

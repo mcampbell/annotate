@@ -11,15 +11,13 @@
   }
   fabric.classRegistry.setClass(Box);
 
-  const applyStyle = (obj, { color, size }) => obj.set({ stroke: color, strokeWidth: size });
-
   Annot.registerTool({
     id: 'box',
     label: 'Box',
     key: 'b',
-    create: (point, style) => applyStyle(new Box(), style),
+    create: (point, style) => Annot.applyStroke(new Box(), style),
     drag: (obj, start, end) => obj.set(Annot.rectBetween(start, end)),
     snap: Annot.snapSquare,
-    applyStyle,
+    applyStyle: Annot.applyStroke,
   });
 })(globalThis.Annot ??= {});

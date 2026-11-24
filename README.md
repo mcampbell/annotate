@@ -15,6 +15,7 @@ Browser app to annotate an image and copy the result to the clipboard as a PNG. 
   - **Step**: numbered bubble. Numbers update when you add or delete a step. Resize it with **Size** or the wheel; it has no resize handles.
   - **Blur** and **Pixelate**: drag corner to corner to hide that part of the image. Annotations stay visible. They update live as you move them.
 - **Color** and **Size**: apply to new objects and to the selected object. Each tool keeps its own size until you reload the page. When you select objects of one size, the slider shows that size. A color change keeps each object's size, and a size change keeps each object's color.
+- **Line**: Solid or Dashed, for Box, Circle, Line, and Arrow. One choice serves all four tools. An arrow head stays solid. The dash length follows the size. Each object keeps its own line style: the choice applies to new objects, and with a selection it changes only the selected objects. When you select objects of one line style, the control shows that style. When you clear the selection, the control shows your choice for new objects again. Select a dashed object by a dash: a press in a gap misses it.
 - **Mouse wheel** over the image: changes the size, as if you moved the slider. It changes the selected object if there is one, else the active tool's size. With the Select tool and nothing selected, it does nothing. One mouse notch is one step. A trackpad changes one step per 100 px of scroll. One spin is one undo step.
 - **Select** tool: click an object to select it. Click empty space to clear the selection.
 - **Tool keys**: press a key to pick a tool. Each button tooltip shows its key. Keys do nothing while you type text or drag.
@@ -83,7 +84,7 @@ npm run test:mutate # breaks the code on purpose (test/mutations.js) and expects
 | `index.html` | Page layout, toolbar, script load order |
 | `src/app.js` | Canvas, tool registry, click-to-place and drag-to-draw, Shift snap, Delete key, tool keys, image load |
 | `src/input.js` | Paste, file picker, drag and drop |
-| `src/style.js` | Color and size panel |
+| `src/style.js` | Color, size, and line style panel |
 | `src/export.js` | Copy PNG to clipboard, cut to the crop frame |
 | `src/undo.js` | Undo and redo |
 | `src/tools/*.js` | One file per tool |

@@ -1,18 +1,26 @@
-// Color/size panel. Applies to new objects and to the current selection.
+// Color/size/line panel. Applies to new objects and to the current selection.
 (function (Annot) {
   const color = document.getElementById('color');
   const size = document.getElementById('size');
+  const line = document.getElementById('line');
 
-  Annot.style = () => ({ color: color.value, size: Number(size.value) });
+  Annot.style = () => ({ color: color.value, size: Number(size.value), line: line.value });
+
+  // An object's line style is its strokeDashArray: Fabric serializes it, so undo keeps it.
+  const lineOf = (obj) => (obj.strokeDashArray ? 'dashed' : 'solid');
+  // Stroke for Box, Circle, Line, and Arrow. Dash and gap are each 3 stroke widths, so they scale with the size.
+  // shortcut: a press in a gap misses the object (perPixelTargetFind), upgrade if dashed objects are hard to select.
+  Annot.applyStroke = (obj, { color, size, line }) =>
+    obj.set({ stroke: color, strokeWidth: size, strokeDashArray: line === 'dashed' ? [size * 3, size * 3] : null });
 
   // Live preview on input. Commit on change, so one slider drag is one undo step.
   const applyToSelection = (e) => {
     const { canvas, tools } = Annot;
     const panel = Annot.style();
     canvas.getActiveObjects().forEach((obj) => {
-      // Only the changed input changes the object: the panel shows neither its color nor a mixed selection's sizes.
+      // Only the changed input changes the object: the panel shows neither its color nor a mixed selection's sizes or line styles.
       // Each input id is its style key.
-      const style = { color: obj.annotColor ?? panel.color, size: obj.annotSize ?? panel.size, [e.target.id]: panel[e.target.id] };
+      const style = { color: obj.annotColor ?? panel.color, size: obj.annotSize ?? panel.size, line: lineOf(obj), [e.target.id]: panel[e.target.id] };
       tools[obj.annotTool]?.applyStyle(obj, style);
       obj.annotColor = style.color;
       obj.annotSize = style.size;
@@ -42,8 +50,19 @@
   });
   Annot.canvas.on('selection:cleared', showToolSize);
 
+  // One line style for all tools. A selection shows its own style, and the chosen style comes back when it clears.
+  let chosen = line.value;
+  line.addEventListener('input', () => {
+    if (!Annot.canvas.getActiveObjects().length) chosen = line.value;
+  });
+  const showLine = () => {
+    const found = new Set(Annot.canvas.getActiveObjects().map(lineOf));
+    if (found.size === 1) line.value = [...found][0];
+  };
+  Annot.canvas.on({ 'selection:created': showLine, 'selection:updated': showLine, 'selection:cleared': () => (line.value = chosen) });
+
   const commit = () => Annot.canvas.getActiveObjects().forEach((target) => Annot.canvas.fire('object:modified', { target }));
-  [color, size].forEach((input) => {
+  [color, size, line].forEach((input) => {
     input.addEventListener('input', applyToSelection);
     input.addEventListener('change', commit);
   });

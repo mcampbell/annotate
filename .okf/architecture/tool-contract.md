@@ -22,10 +22,10 @@ Each tool file calls `Annot.registerTool(tool)`. `app.js` adds a toolbar button 
 | `id` | string | Stored on each object as `annotTool`. Picks `applyStyle` for the selection. |
 | `label` | string | Button text. |
 | `key` | string | One lowercase character that selects the tool ([decision](/decisions/tool-hotkeys.md)). Required. A missing key throws at load. A key that another tool has throws `Tool <id>: key "<k>" is taken by <other>`. The button gets `title="<label> (<K>)"` and `aria-keyshortcuts`. |
-| `create(point, style)` | function | Returns a Fabric object at `point` (scene coords). `style` is `{ color, size }`, size 1-10. |
+| `create(point, style)` | function | Returns a Fabric object at `point` (scene coords). `style` is `{ color, size, line }`, size 1-10, `line` equal to `solid` or `dashed` ([style panel](/modules/style-panel.md)). |
 | `drag(obj, start, end)` | function, optional | Makes it a drag tool. Reshapes `obj` to span `start` to `end` on every mouse move. |
 | `snap(start, end)` | function, optional | Drag tools only. Returns a new end while Shift is down ([decision](/decisions/shift-snap.md)). Box, Circle, and Crop use `Annot.snapSquare`; Line and Arrow use `Annot.snapAngle`. |
-| `applyStyle(obj, style)` | function | Sets color and size on `obj`. Returns `obj`. |
+| `applyStyle(obj, style)` | function | Sets color and size on `obj`, and the line style if the tool has an outline. Returns `obj`. Box, Circle, Line, and Arrow use `Annot.applyStroke`. |
 | `afterDrop(obj)` | function, optional | Runs after add and select. Text uses it to enter edit mode. |
 
 # Rules

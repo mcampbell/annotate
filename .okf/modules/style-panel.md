@@ -1,7 +1,7 @@
 ---
 type: Module
 title: "Style panel"
-description: "Color and size inputs that style new objects and the selection."
+description: "Color, size, and line style inputs that style new objects and the selection."
 tags: [module]
 status: draft
 generated: { by: claude-code/claude-opus-5-5, at: '2026-10-22T20:35:00Z' }
@@ -13,7 +13,7 @@ sources:
 
 # Overview
 
-`Annot.style()` returns `{ color, size }` for new objects.[^src] On `input`, the panel applies the style to the selection live. On `change`, it fires `object:modified` once per selected object, so one slider drag is one [undo](/modules/undo-redo.md) step.
+`Annot.style()` returns `{ color, size, line }` for new objects. `line` is `solid` or `dashed`.[^src] On `input`, the panel applies the style to the selection live. On `change`, it fires `object:modified` once per selected object, so one slider drag is one [undo](/modules/undo-redo.md) step.
 
 [^src]: src/style.js
 
@@ -29,7 +29,18 @@ The slider is the one store of the current size. Three things set it:
 
 # Selection edits
 
-With a selection, an input changes only its own property. `applyToSelection` builds the style of each object from its `annotColor` and `annotSize`, then replaces the key of the input that changed (each input `id` equals its style key).[^src] The panel shows neither the color of the selection nor the sizes of a mixed selection, so the panel value of the other input must not reach the object. `annotColor` is a serialized custom property, as `annotSize` is. `app.js` sets both on create.
+With a selection, an input changes only its own property. `applyToSelection` builds the style of each object from its `annotColor`, `annotSize`, and line style (`strokeDashArray`), then replaces the key of the input that changed (each input `id` equals its style key).[^src] The panel shows neither the color of the selection nor the sizes of a mixed selection, so the panel value of the other input must not reach the object. `annotColor` is a serialized custom property, as `annotSize` is. `app.js` sets both on create.
+
+# Line style
+
+A native `<select id="line">` with **Solid** and **Dashed** (owner decision, 2026-11-24).[^src] It applies to Box, Circle, Line, and Arrow. Text, Step, Blur, Pixelate, and Crop ignore it.
+
+* `Annot.applyStroke(obj, style)` sets `stroke`, `strokeWidth`, and `strokeDashArray`. Dashed is a dash and a gap of 3 stroke widths each, so the dash follows the size. Solid is `null`. The four tools use it as `applyStyle`, and read it at load, so `style.js` loads before the tools.
+* The store of an object's line style is its `strokeDashArray`. There is no custom property: Fabric serializes it, so [undo](/modules/undo-redo.md) keeps it.
+* One chosen style serves all tools (owner decision). Each object keeps its own style. With a selection, a change restyles only the selection and leaves the chosen style. This is the Size pattern, with one store in place of one per tool.
+* A selection of one line style shows it in the control. A mixed selection leaves the control. `selection:cleared` puts the chosen style back.
+* `change` commits, so one line style change is one undo step.
+* Limit: a dashed outline hits only on its dashes ([decision](/decisions/outline-hit.md)). A press in a gap misses the object. The code marks this with a `shortcut:` comment.
 
 # Wheel
 

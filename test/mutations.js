@@ -30,4 +30,17 @@ module.exports = [
   { file: 'src/style.js', from: 'size: obj.annotSize ?? panel.size', to: 'size: panel.size', test: 'test/e2e/s12-select-size.test.js' },
   { file: 'src/style.js', from: '      obj.annotColor = style.color;\n', to: '', test: 'test/e2e/s12-select-size.test.js' },
   { file: 'src/style.js', from: ', [e.target.id]: panel[e.target.id]', to: '', test: 'test/e2e/s12-select-size.test.js' },
+  // Line style (S17)
+  { file: 'src/style.js', from: ', line: line.value });', to: ' });', test: 'test/e2e/s17-line-style.test.js' },
+  { file: 'src/style.js', from: '[size * 3, size * 3]', to: '[size * 3, size]', test: 'test/e2e/s17-line-style.test.js' },
+  { file: 'src/style.js', from: "(obj.strokeDashArray ? 'dashed' : 'solid')", to: "(obj.strokeDashArray ? 'solid' : 'dashed')", test: 'test/e2e/s17-line-style.test.js' },
+  { file: 'src/style.js', from: 'line: lineOf(obj), ', to: 'line: panel.line, ', test: 'test/e2e/s17-line-style.test.js' },
+  { file: 'src/style.js', from: 'if (!Annot.canvas.getActiveObjects().length) chosen = line.value;', to: 'chosen = line.value;', test: 'test/e2e/s17-line-style.test.js' },
+  { file: 'src/style.js', from: 'if (found.size === 1) line.value = [...found][0];', to: 'line.value = [...found][0];', test: 'test/e2e/s17-line-style.test.js' },
+  { file: 'src/style.js', from: "'selection:created': showLine, ", to: '', test: 'test/e2e/s17-line-style.test.js' },
+  { file: 'src/style.js', from: "'selection:updated': showLine, ", to: '', test: 'test/e2e/s17-line-style.test.js' },
+  { file: 'src/style.js', from: ", 'selection:cleared': () => (line.value = chosen)", to: '', test: 'test/e2e/s17-line-style.test.js' },
+  { file: 'src/style.js', from: '[color, size, line].forEach', to: '[color, size].forEach', test: 'test/e2e/s17-line-style.test.js' },
+  { file: 'src/tools/box.js', from: 'applyStyle: Annot.applyStroke,', to: 'applyStyle: (obj) => obj,', test: 'test/e2e/s17-line-style.test.js' },
+  { file: 'src/tools/circle.js', from: 'applyStyle: Annot.applyStroke,', to: 'applyStyle: (obj) => obj,', test: 'test/e2e/s17-line-style.test.js' },
 ];

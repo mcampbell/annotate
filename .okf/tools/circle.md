@@ -17,7 +17,7 @@ sources:
 
 The type is `Oval`, not `Circle`. [Step](/tools/step.md) builds on `fabric.Circle`, and `classRegistry.setClass` with type `Circle` would replace that class when undo rebuilds a step.[^src]
 
-The constructor sets transparent fill, `strokeUniform: true`, and `perPixelTargetFind: true`: the circle hits only on its outline ([decision](/decisions/outline-hit.md)). Color is `stroke`, size is `strokeWidth`.
+The constructor sets transparent fill, `strokeUniform: true`, and `perPixelTargetFind: true`: the circle hits only on its outline ([decision](/decisions/outline-hit.md)). Color is `stroke`, size is `strokeWidth`, and the line style is `strokeDashArray`, all set by `Annot.applyStroke` ([style panel](/modules/style-panel.md)).
 
 See the [tool contract](/architecture/tool-contract.md).
 

@@ -27,6 +27,7 @@ A press inside a box selected the box, so the owner could not draw inside it. Th
 * Line (added 2026-11-19) is Arrow's base class. It sets the flag, so Arrow gets it from Line.
 * [Circle](/tools/circle.md) (added 2026-11-19) sets the flag. Its fill is `transparent`, as Box's is.
 * [Crop](/tools/crop.md) (added 2026-11-19) sets the flag. Only its dashed outline hits, so a press inside the frame goes to the active tool.
+* A dashed outline (added 2026-11-24, [style panel](/modules/style-panel.md)) hits only on its dashes. A press in a gap misses the object. The gap is 3 stroke widths, and the tolerance covers 4 screen px on each side.
 * Blur, Pixelate, Step, and Text keep bounding-box hit: their interior is their content.
 
 # Consequences

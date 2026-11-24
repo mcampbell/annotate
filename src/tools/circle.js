@@ -11,18 +11,16 @@
   }
   fabric.classRegistry.setClass(Oval);
 
-  const applyStyle = (obj, { color, size }) => obj.set({ stroke: color, strokeWidth: size });
-
   Annot.registerTool({
     id: 'circle',
     label: 'Circle',
     key: 'c',
-    create: (point, style) => applyStyle(new Oval(), style),
+    create: (point, style) => Annot.applyStroke(new Oval(), style),
     drag: (obj, start, end) => {
       const { left, top, width, height } = Annot.rectBetween(start, end);
       obj.set({ left, top, rx: width / 2, ry: height / 2 });
     },
     snap: Annot.snapSquare,
-    applyStyle,
+    applyStyle: Annot.applyStroke,
   });
 })(globalThis.Annot ??= {});

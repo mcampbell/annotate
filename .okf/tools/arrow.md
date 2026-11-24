@@ -13,7 +13,7 @@ sources:
 
 # Overview
 
-`class Arrow extends Line` ([Line tool](/tools/line.md)), registered as `Arrow`. Line sets the constructor defaults and the poly controls, so the user drags each end; there are no box resize handles. The user drags from the foot (first point) to the tip (last point); `drag` sets both points and calls `setBoundingBox(true)` to recenter.[^src] `_render` draws the head at the last point. Head length = `4 * strokeWidth + 8`. `objectCaching: false` because the head draws outside the bounding box. `perPixelTargetFind: true` (from Line): the arrow hits only on its line and head ([decision](/decisions/outline-hit.md)).
+`class Arrow extends Line` ([Line tool](/tools/line.md)), registered as `Arrow`. Line sets the constructor defaults and the poly controls, so the user drags each end; there are no box resize handles. The user drags from the foot (first point) to the tip (last point); `drag` sets both points and calls `setBoundingBox(true)` to recenter.[^src] `_render` draws the head at the last point. The head is a fill, so it stays solid on a dashed arrow. Head length = `4 * strokeWidth + 8`. `objectCaching: false` because the head draws outside the bounding box. `perPixelTargetFind: true` (from Line): the arrow hits only on its line and head ([decision](/decisions/outline-hit.md)).
 
 See the [tool contract](/architecture/tool-contract.md).
 
