@@ -17,6 +17,6 @@ sources:
 
 Data tags (added 2026-11-30) hold a file as inert text that the page reads by `id`. The `type` sets the encoding: `<script type="text/plain" id src>` gets the file text with `</script` escaped, and `<script type="application/gzip" id src>` gets the file bytes as base64. The tag keeps `type` and `id`. `inline` passes the encoding to `read` as a second argument. A browser does not load `src` for these types, so a data tag is empty when `index.html` runs unbuilt.[^src]
 
-Output: `dist/annotate.html` (about 300 KB, mostly Fabric). See [single-file build](/decisions/single-file-build.md).
+Output: `dist/annotate.html` (about 8.4 MB: about 8 MB of OCR data in three data tags, the rest mostly Fabric). See [single-file build](/decisions/single-file-build.md).
 
 [^src]: build.js

@@ -14,3 +14,5 @@ generated: { by: claude-code/claude-opus-5-5, at: '2026-10-21T19:31:00Z' }
 # Consequences
 
 No server and no network at run time. See [build](/modules/build.md).
+
+Since 2026-11-30 the file also holds Tesseract.js and its data for [OCR](/decisions/ocr-tesseract.md), in data tags. The file grew from about 0.3 MB to about 8.4 MB.

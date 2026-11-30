@@ -5,12 +5,13 @@ Browser app to annotate an image and copy the result to the clipboard as a PNG. 
 ## Features
 
 - **Load an image**: paste (Ctrl/⌘+V), drag and drop a file, or click **Open**.
-- **Tools**: each makes a movable, resizable object on the image. Box, Arrow, Line, Circle, Blur, Pixelate, and Crop: click and drag. Hold **Shift** while you drag to snap: Box, Circle, and Crop stay square, and Line and Arrow snap to horizontal, vertical, or 45 degrees. Step and Text: click.
+- **Tools**: each makes a movable, resizable object on the image, except OCR, which makes no object. Box, Arrow, Line, Circle, Blur, Pixelate, Crop, and OCR: click and drag. Hold **Shift** while you drag to snap: Box, Circle, and Crop stay square, and Line and Arrow snap to horizontal, vertical, or 45 degrees. Step and Text: click.
   - **Box**: outlined rectangle, corner to corner. Select it by its outline: a press inside goes to the active tool, so you can draw inside a box.
   - **Arrow**: drag from the foot to the tip. Drag either end later to aim it. Select it by its line or head, not the empty space beside it.
   - **Line**: as Arrow, with no head.
   - **Circle**: ellipse, corner to corner. Hold Shift for a circle. Select it by its outline, as a Box.
   - **Crop**: drag a frame around the part to keep. The image outside it dims. **Copy** puts only the area inside the frame on the clipboard. The image itself does not change: move, resize, delete, or undo the frame at any time. One frame at a time: a new frame replaces the old one.
+  - **OCR** (key O): drag a rectangle around text in the image. The text goes to the clipboard, and the status line shows its first 60 characters. It reads English, and it reads the image only, not your annotations. The rectangle goes away when you release: OCR adds no object and no undo step. It runs in the page with Tesseract.js: no network, nothing leaves your computer. It works only in the built file (see Build), not in `index.html`.
   - **Text**: type when it drops. Double-click to edit again. Empty text is removed.
   - **Step**: numbered bubble. Numbers update when you add or delete a step. Resize it with **Size** or the wheel; it has no resize handles.
   - **Blur** and **Pixelate**: drag corner to corner to hide that part of the image. Annotations stay visible. They update live as you move them.
@@ -44,7 +45,9 @@ npm install
 npm run build
 ```
 
-The build writes one self-contained file: `dist/annotate.html`. It inlines Fabric.js and all app scripts.
+`npm install` gets the runtime packages (Fabric.js, Tesseract.js, its WebAssembly core, and the English OCR data) and Playwright for the tests. Each runtime package has an exact version pin in `package.json`.
+
+The build writes one self-contained file: `dist/annotate.html`, about 8.4 MB. It inlines Fabric.js, Tesseract.js, and all app scripts. About 8 MB of it is OCR: the Tesseract worker and core (4 MB) and the English data (3 MB as gzip, 4 MB as base64). Build again after each change in `src/` or `index.html`.
 
 Open it from disk:
 
@@ -60,7 +63,7 @@ start dist\annotate.html
 
 Or double-click the file, or enter its `file://` URL in Chrome or Edge: `file:///path/to/annotate/dist/annotate.html` (macOS), `file:///C:/path/to/annotate/dist/annotate.html` (Windows). Windows is not tested.
 
-For development, open `index.html` directly. It loads the scripts from `src/` and `node_modules/`.
+For development, open `index.html` directly. It loads the scripts from `src/` and `node_modules/`. OCR does not work there: a browser cannot read the OCR data files from `file://`, so only the build puts them in the page. The OCR tool then shows `OCR failed: no OCR data in this page. Use the built file: npm run build`.
 
 ## Deploy
 
@@ -87,6 +90,7 @@ npm run test:mutate # breaks the code on purpose (test/mutations.js) and expects
 | `src/style.js` | Color, size, and line style panel |
 | `src/export.js` | Copy PNG to clipboard, cut to the crop frame |
 | `src/undo.js` | Undo and redo |
+| `src/ocr.js` | OCR engine: Tesseract.js in a worker, from data inlined by the build |
 | `src/tools/*.js` | One file per tool |
 | `src/lib/*.js` | Pure logic, unit tested in Node |
 | `build.js` | Inlines scripts and CSS into `dist/annotate.html` |

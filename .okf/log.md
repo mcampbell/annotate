@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-11-30
+* **Creation**: [OCR tool](tools/ocr.md), key `o`, and [OCR with inlined Tesseract.js](decisions/ocr-tesseract.md). Also [tool hotkeys](decisions/tool-hotkeys.md), [single-file build](decisions/single-file-build.md), [build](modules/build.md), [overview](architecture/overview.md), and [Testing](testing.md).
 * **Update**: [Tool contract](architecture/tool-contract.md) - optional `done(obj)`: a drag tool that marks a region and makes no object.
 * **Update**: [Single-file build](modules/build.md) - `inline` fills data tags: `text/plain` as text, `application/gzip` as base64.
 

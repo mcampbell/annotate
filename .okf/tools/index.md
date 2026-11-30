@@ -7,4 +7,5 @@
 * [Text tool](text.md) - IText that enters edit mode on drop; emptied text is removed.
 * [Step tool](step.md) - Numbered bubble; numbers follow z-order and renumber on add and remove.
 * [Crop tool](crop.md) - One crop frame. Copy keeps the area inside it.
+* [OCR tool](ocr.md) - Drag a region; its text goes to the clipboard. Makes no object.
 * [Blur and Pixelate tools](blur.md) - Rect that re-renders the background image region under it, blurred or pixelated.

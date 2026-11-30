@@ -27,6 +27,7 @@ The owner wanted to pick a tool from the keyboard, "a" for Arrow. A key selects 
 | A | Arrow | First letter. |
 | L | Line | First letter. |
 | X | Crop | Looks like crop marks. C is Circle. |
+| O | OCR | First letter. Owner decision, 2026-11-30. |
 | C | Circle | First letter. Copy is Cmd/Ctrl+C, and tool keys ignore Cmd and Ctrl. |
 | T | Text | First letter. |
 | N | Step | Number. Select's first letter is S. |

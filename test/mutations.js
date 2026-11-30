@@ -53,4 +53,17 @@ module.exports = [
   { file: 'src/app.js', from: '      canvas.remove(obj);\n      tool.done(obj);\n      return;\n', to: '      tool.done(obj);\n', test: 'test/e2e/s8-drag.test.js' },
   { file: 'src/app.js', from: '      canvas.remove(obj);\n      tool.done(obj);\n', to: '      tool.done(obj);\n', test: 'test/e2e/s8-drag.test.js' },
   { file: 'src/app.js', from: '      tool.done(obj);\n      return;\n', to: '      return;\n', test: 'test/e2e/s8-drag.test.js' },
+  // OCR (S18)
+  { file: 'src/ocr.js', from: '      worker = undefined;\n', to: '', test: 'test/e2e/s18-ocr.test.js' },
+  { file: 'src/ocr.js', from: ", langPath, errorHandler }", to: ', langPath }', test: 'test/e2e/s18-ocr.test.js' },
+  { file: 'src/ocr.js', from: "if (!asset('ocr-worker')) throw", to: "if (asset('ocr-worker')) throw", test: 'test/e2e/s18-ocr.test.js' },
+  { file: 'src/tools/ocr.js', from: 'left: left - width / 2', to: 'left: left', test: 'test/e2e/s18-ocr.test.js' },
+  { file: 'src/tools/ocr.js', from: 'top: top - height / 2', to: 'top: top', test: 'test/e2e/s18-ocr.test.js' },
+  { file: 'src/tools/ocr.js', from: 'drawImage(img.getElement(), ', to: 'drawImage(Annot.toCanvas(), ', test: 'test/e2e/s18-ocr.test.js' },
+  { file: 'src/tools/ocr.js', from: '    if (!area) return null;\n', to: '', test: 'test/e2e/s18-ocr.test.js' },
+  { file: 'src/tools/ocr.js', from: '(await Annot.recognize(source)).trim()', to: '(await Annot.recognize(source))', test: 'test/e2e/s18-ocr.test.js' },
+  { file: 'src/tools/ocr.js', from: "      if (!text) return Annot.status('No text found.');\n", to: '', test: 'test/e2e/s18-ocr.test.js' },
+  { file: 'src/tools/ocr.js', from: 'line.length > PREVIEW_CHARS', to: 'line.length >= PREVIEW_CHARS', test: 'test/e2e/s18-ocr.test.js' },
+  { file: 'src/tools/ocr.js', from: "text.replace(/\\s+/g, ' ')", to: 'text', test: 'test/e2e/s18-ocr.test.js' },
+  { file: 'src/tools/ocr.js', from: '?? err}`, true);', to: '?? err}`);', test: 'test/e2e/s18-ocr.test.js' },
 ];

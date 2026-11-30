@@ -13,9 +13,9 @@ Read `.okf/index.md` for the knowledge bundle (architecture, decisions, Fabric 7
   - Data tags: `inline` also fills `<script type="text/plain" id="..." src="..."></script>` with the file text (escaped), and `<script type="application/gzip" id="..." src="..."></script>` with the file bytes as base64. The tag keeps its `type` and `id`, in that order, with no other attribute. The page reads the content by `id`. A browser does not load `src` for these types, so the tags are empty in `index.html`.
   - `read(path, encoding)`: `inline` calls it with a path only for code and stylesheets, and with `'utf8'` or `'base64'` for a data tag.
   - Run as `node build.js` (`npm run build`): writes `dist/annotate.html`.
-- `index.html`: page layout, toolbar, and the script load order. A new script needs one `<script src>` line here.
+- `index.html`: page layout, toolbar, and the script load order. A new script needs one `<script src>` line here. The three OCR data tags (`ocr-core`, `ocr-worker`, `ocr-eng`) are last, so the app starts before the parser reads them.
 - `.fallowrc.jsonc`: fallow config. It marks `src/**/*.js` and `src/**/*.css` as entry points, because `index.html` loads them and fallow does not read HTML. It skips duplication checks in `test/`.
-- `package.json`: one runtime dependency, `fabric` 7. One dev dependency, `playwright`.
+- `package.json`: four runtime dependencies. `fabric` 7, and for OCR `tesseract.js`, `tesseract.js-core`, and `@tesseract.js-data/eng`, each with an exact version pin. One dev dependency, `playwright`.
 
 ## Subdirectories & System Boundaries
 
@@ -39,7 +39,7 @@ Read `.okf/index.md` for the knowledge bundle (architecture, decisions, Fabric 7
 
 - `npm run build` writes `dist/annotate.html`.
 - `npm run test:mutate` rewrites one source file at a time and restores it after each test run, also on Ctrl-C. It rebuilds `dist/annotate.html` at the end.
-- At run time, the app writes to the system clipboard and reads files from paste, drag-drop, and the file picker. It sends nothing over the network.
+- At run time, the app writes to the system clipboard and reads files from paste, drag-drop, and the file picker. It sends nothing over the network. OCR runs in a worker in the page, from the inlined data.
 
 ## System Verification
 
