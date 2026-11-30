@@ -126,6 +126,12 @@
     if (Math.hypot(scenePoint.x - start.x, scenePoint.y - start.y) * canvas.getZoom() < MIN_DRAG_PX) return cancelDrawing();
     drawing = null;
     if (!canvas.contains(obj)) return; // undo or a new image removed it mid-drag
+    // A tool with `done` marks a region and makes no object: drop the preview, then report it.
+    if (tool.done) {
+      canvas.remove(obj);
+      tool.done(obj);
+      return;
+    }
     obj.excludeFromExport = false;
     canvas.setActiveObject(obj);
     canvas.fire('object:modified', { target: obj });

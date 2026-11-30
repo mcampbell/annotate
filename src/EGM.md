@@ -31,6 +31,7 @@ Browser app code. Every file is a classic `<script>` IIFE that reads and extends
 - With a selection, an input changes only its own property. `style.js` takes the others from `annotSize`, `annotColor`, and `strokeDashArray` of each object, not from the panel. Each input `id` equals its style key.
 - While a drag draws, Shift passes the end through the tool's optional `snap`. A Shift press or release mid-drag redraws the preview. The 5 screen px short-drag check uses the raw mouse distance.
 - A drag tool preview has `excludeFromExport: true`, so undo snapshots skip it until mouse-up commits it. A drag under 5 screen px makes nothing.
+- For a tool with `done`, mouse-up does not commit. It removes the preview and calls `tool.done(obj)`. The preview keeps `excludeFromExport: true`, so undo never sees it.
 - Undo snapshots hold the objects only, not the background image. A new image resets the history.
 - Undo records one snapshot per task (microtask batch), so a multi-object change is one undo step.
 - The line style of an object is its `strokeDashArray`: set means dashed. There is no custom property for it. Fabric serializes it, so undo keeps it.

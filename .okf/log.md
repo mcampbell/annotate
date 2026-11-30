@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-11-30
+* **Update**: [Tool contract](architecture/tool-contract.md) - optional `done(obj)`: a drag tool that marks a region and makes no object.
 * **Update**: [Single-file build](modules/build.md) - `inline` fills data tags: `text/plain` as text, `application/gzip` as base64.
 
 ## 2026-11-24

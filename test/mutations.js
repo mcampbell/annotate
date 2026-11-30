@@ -49,4 +49,8 @@ module.exports = [
   { file: 'build.js', from: '`<script ${attrs}>', to: '`<script>', test: 'unit' },
   { file: 'build.js', from: '(text\\/plain|application\\/gzip)', to: '(text\\/plain)', test: 'unit' },
   { file: 'build.js', from: "read(src, 'base64')", to: 'read(src)', test: 'unit' },
+  // Drag tool with done (S8)
+  { file: 'src/app.js', from: '      canvas.remove(obj);\n      tool.done(obj);\n      return;\n', to: '      tool.done(obj);\n', test: 'test/e2e/s8-drag.test.js' },
+  { file: 'src/app.js', from: '      canvas.remove(obj);\n      tool.done(obj);\n', to: '      tool.done(obj);\n', test: 'test/e2e/s8-drag.test.js' },
+  { file: 'src/app.js', from: '      tool.done(obj);\n      return;\n', to: '      return;\n', test: 'test/e2e/s8-drag.test.js' },
 ];

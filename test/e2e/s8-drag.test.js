@@ -122,3 +122,54 @@ test('undo during a drag leaves no ghost object', async () => {
   assert.deepEqual(await objects(page), []);
   assert.equal(await page.evaluate(() => Annot.canvas.getActiveObject()), undefined);
 });
+
+// A tool with `done` marks a region and makes no object (the OCR tool uses this). The probe records each call
+// and each event that a commit would fire.
+const useProbe = async () => {
+  await page.evaluate(() => {
+    window.probe = { done: [], events: [] };
+    Annot.registerTool({
+      id: 'probe',
+      label: 'Probe',
+      key: 'q',
+      create: () => new fabric.Rect({ fill: 'rgba(0, 0, 0, 0.2)' }),
+      drag: (obj, start, end) => obj.set(Annot.rectBetween(start, end)),
+      applyStyle: (obj) => obj,
+      done: ({ left, top, width, height }) => window.probe.done.push({ left, top, width, height }),
+    });
+    ['object:modified', 'selection:created'].forEach((name) => Annot.canvas.on(name, () => window.probe.events.push(name)));
+  });
+  await useTool(page, 'probe');
+};
+const probe = () => page.evaluate(() => window.probe);
+
+test('a drag with a done tool reports the region and makes no object', async () => {
+  await pasteImage(page);
+  await useProbe();
+  await dragScene(page, 100, 100, 400, 300);
+  const { done, events } = await probe();
+  assert.equal(done.length, 1);
+  near(done[0].left, 250, 'left'); near(done[0].top, 200, 'top'); near(done[0].width, 300, 'width'); near(done[0].height, 200, 'height');
+  assert.deepEqual(events, []);
+  assert.deepEqual(await objects(page), []);
+});
+
+test('a drag with a done tool adds no undo step', async () => {
+  await pasteImage(page);
+  await useTool(page, 'box');
+  await dragScene(page, 100, 100, 400, 300);
+  await page.evaluate(() => Annot.canvas.discardActiveObject());
+  await useProbe();
+  await dragScene(page, 1000, 600, 1400, 900);
+  await page.keyboard.press('ControlOrMeta+z');
+  await page.waitForFunction(() => !Annot.undoBusy());
+  assert.deepEqual(await objects(page), []); // one undo removed the box: the probe drag was not a step
+});
+
+test('a short drag with a done tool does not call done', async () => {
+  await pasteImage(page);
+  await useProbe();
+  await dragScene(page, 100, 100, 104, 102);
+  assert.deepEqual((await probe()).done, []);
+  assert.deepEqual(await objects(page), []);
+});

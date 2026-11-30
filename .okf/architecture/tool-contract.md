@@ -27,6 +27,7 @@ Each tool file calls `Annot.registerTool(tool)`. `app.js` adds a toolbar button 
 | `snap(start, end)` | function, optional | Drag tools only. Returns a new end while Shift is down ([decision](/decisions/shift-snap.md)). Box, Circle, and Crop use `Annot.snapSquare`; Line and Arrow use `Annot.snapAngle`. |
 | `applyStyle(obj, style)` | function | Sets color and size on `obj`, and the line style if the tool has an outline. Returns `obj`. Box, Circle, Line, and Arrow use `Annot.applyStroke`. |
 | `afterDrop(obj)` | function, optional | Runs after add and select. Text uses it to enter edit mode. |
+| `done(obj)` | function, optional | Drag tools only. The tool marks a region and makes no object. At mouse-up, `app.js` removes the preview and calls `done(obj)` with it, in place of the commit: no selection, no `object:modified`, no undo step. A drag under 5 screen px does not call it. Added 2026-11-30 for OCR. |
 
 # Rules
 
