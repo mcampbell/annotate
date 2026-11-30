@@ -43,4 +43,10 @@ module.exports = [
   { file: 'src/style.js', from: '[color, size, line].forEach', to: '[color, size].forEach', test: 'test/e2e/s17-line-style.test.js' },
   { file: 'src/tools/box.js', from: 'applyStyle: Annot.applyStroke,', to: 'applyStyle: (obj) => obj,', test: 'test/e2e/s17-line-style.test.js' },
   { file: 'src/tools/circle.js', from: 'applyStyle: Annot.applyStroke,', to: 'applyStyle: (obj) => obj,', test: 'test/e2e/s17-line-style.test.js' },
+  // Build data tags
+  { file: 'build.js', from: "type === 'text/plain' ?", to: "type !== 'text/plain' ?", test: 'unit' },
+  { file: 'build.js', from: "escape(read(src, 'utf8'))", to: "read(src, 'utf8')", test: 'unit' },
+  { file: 'build.js', from: '`<script ${attrs}>', to: '`<script>', test: 'unit' },
+  { file: 'build.js', from: '(text\\/plain|application\\/gzip)', to: '(text\\/plain)', test: 'unit' },
+  { file: 'build.js', from: "read(src, 'base64')", to: 'read(src)', test: 'unit' },
 ];

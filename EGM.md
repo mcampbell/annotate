@@ -10,6 +10,8 @@ Read `.okf/index.md` for the knowledge bundle (architecture, decisions, Fabric 7
 
 - `build.js`
   - `inline(html, read)`: replaces each `<script src>` and `<link rel="stylesheet">` with its inlined file content. It escapes `</script` in scripts. It throws `not inlined: <tag>` if a script or stylesheet tag is left.
+  - Data tags: `inline` also fills `<script type="text/plain" id="..." src="..."></script>` with the file text (escaped), and `<script type="application/gzip" id="..." src="..."></script>` with the file bytes as base64. The tag keeps its `type` and `id`, in that order, with no other attribute. The page reads the content by `id`. A browser does not load `src` for these types, so the tags are empty in `index.html`.
+  - `read(path, encoding)`: `inline` calls it with a path only for code and stylesheets, and with `'utf8'` or `'base64'` for a data tag.
   - Run as `node build.js` (`npm run build`): writes `dist/annotate.html`.
 - `index.html`: page layout, toolbar, and the script load order. A new script needs one `<script src>` line here.
 - `.fallowrc.jsonc`: fallow config. It marks `src/**/*.js` and `src/**/*.css` as entry points, because `index.html` loads them and fallow does not read HTML. It skips duplication checks in `test/`.
