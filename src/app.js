@@ -119,14 +119,9 @@
   document.addEventListener('keydown', onShift);
   document.addEventListener('keyup', onShift);
 
-  canvas.on('mouse:up', ({ e, scenePoint }) => {
-    if (!drawing) return;
-    const { tool, obj, start } = drawing;
-    tool.drag(obj, start, dragEnd(tool, start, e, scenePoint)); // the release point is the end, even with no move after the last one
-    if (Math.hypot(scenePoint.x - start.x, scenePoint.y - start.y) * canvas.getZoom() < MIN_DRAG_PX) return cancelDrawing();
-    drawing = null;
-    if (!canvas.contains(obj)) return; // undo or a new image removed it mid-drag
-    // A tool with `done` marks a region and makes no object: drop the preview, then report it.
+  // The end of a valid drag: commit the preview as an object.
+  // A tool with `done` marks a region and makes no object: drop the preview, then report it.
+  const finish = (tool, obj) => {
     if (tool.done) {
       canvas.remove(obj);
       tool.done(obj);
@@ -136,6 +131,15 @@
     canvas.setActiveObject(obj);
     canvas.fire('object:modified', { target: obj });
     canvas.requestRenderAll();
+  };
+
+  canvas.on('mouse:up', ({ e, scenePoint }) => {
+    if (!drawing) return;
+    const { tool, obj, start } = drawing;
+    tool.drag(obj, start, dragEnd(tool, start, e, scenePoint)); // the release point is the end, even with no move after the last one
+    if (Math.hypot(scenePoint.x - start.x, scenePoint.y - start.y) * canvas.getZoom() < MIN_DRAG_PX) return cancelDrawing();
+    drawing = null;
+    if (canvas.contains(obj)) finish(tool, obj); // if not: undo or a new image removed it mid-drag
   });
 
   document.addEventListener('keydown', (e) => {
